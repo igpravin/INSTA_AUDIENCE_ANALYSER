@@ -9,6 +9,11 @@ from . import ig_api
 
 app = FastAPI(title="Instagram Audience Persona Analyzer", version="0.1.0")
 
+from fastapi.responses import RedirectResponse
+
+@app.get("/")
+def root():
+    return RedirectResponse(url="/ui")
 # Serve the minimal web UI
 app.mount("/ui", StaticFiles(directory="web", html=True), name="web")
 
